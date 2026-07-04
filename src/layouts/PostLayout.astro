@@ -6,18 +6,50 @@ const { frontmatter } = Astro.props;
     <meta charset="utf-8" />
     <title>{frontmatter.title}</title>
     <style>
+      /* 1. Cấu hình cơ bản (Áp dụng mặc định) */
       body {
         background-color: #c0c0c0;
         color: #000000;
         font-family: "Times New Roman", Times, serif;
-        margin: 20px;
+        margin: 0; 
+        padding: 20px;
+        font-size: 18px; /* Tăng cỡ chữ gốc lớn hơn một chút */
+        line-height: 1.6; /* Tăng khoảng cách giữa các dòng để chống mỏi mắt */
       }
+
       .container {
         background-color: #ffffff;
-        border: 3px double #000000;
-        padding: 20px;
-        max-width: 800px;
-        margin: 0 auto;
+        border: 1px solid #000000;
+        box-shadow: 4px 4px 0px #000000;
+        padding: 30px;
+        max-width: 1200px; /* Mở rộng tối đa lên 1200px cho màn hình to */
+        width: 92%; /* Container sẽ chiếm 92% chiều rộng màn hình, thu hẹp lề xám */
+        margin: 20px auto;
+      }
+
+      /* 2. Responsive: Phóng to trên màn hình máy tính lớn (Desktop) */
+      @media (min-width: 1024px) {
+        body {
+          font-size: 20px; /* Cỡ chữ to, đọc tài liệu cực kỳ thoải mái */
+          padding: 40px 0;
+        }
+        .container {
+          padding: 50px; /* Không gian bên trong (padding) thoáng hơn */
+        }
+      }
+
+      /* 3. Responsive: Thu gọn trên màn hình điện thoại (Mobile) */
+      @media (max-width: 600px) {
+        body {
+          font-size: 16px; /* Trả về cỡ chữ nhỏ gọn trên điện thoại */
+          padding: 10px;
+        }
+        .container {
+          width: 96%; /* Tận dụng tối đa không gian màn hình nhỏ */
+          padding: 15px;
+          margin: 10px auto;
+          box-shadow: 2px 2px 0px #000000; /* Giảm độ lớn của bóng đổ cho vừa vặn */
+        }
       }
       .header {
         border-bottom: 2px dashed #000000;
