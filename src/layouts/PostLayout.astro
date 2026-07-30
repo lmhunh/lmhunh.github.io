@@ -1,92 +1,86 @@
 ---
 const { frontmatter } = Astro.props;
 ---
+
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{frontmatter.title}</title>
     <style>
-      /* 1. Cấu hình cơ bản (Áp dụng mặc định) */
       body {
         background-color: #c0c0c0;
         color: #000000;
         font-family: "Times New Roman", Times, serif;
-        margin: 0; 
+        margin: 0;
         padding: 20px;
-        font-size: 18px; /* Tăng cỡ chữ gốc lớn hơn một chút */
-        line-height: 1.6; /* Tăng khoảng cách giữa các dòng để chống mỏi mắt */
+        font-size: 18px;
+        line-height: 1.6;
       }
-
       .container {
         background-color: #ffffff;
         border: 1px solid #000000;
         box-shadow: 4px 4px 0px #000000;
         padding: 30px;
-        max-width: 1200px; /* Mở rộng tối đa lên 1200px cho màn hình to */
-        width: 92%; /* Container sẽ chiếm 92% chiều rộng màn hình, thu hẹp lề xám */
+        max-width: 1200px;
+        width: 92%;
         margin: 20px auto;
       }
-
-      /* 2. Responsive: Phóng to trên màn hình máy tính lớn (Desktop) */
-      @media (min-width: 1024px) {
-        body {
-          font-size: 20px; /* Cỡ chữ to, đọc tài liệu cực kỳ thoải mái */
-          padding: 40px 0;
-        }
-        .container {
-          padding: 50px; /* Không gian bên trong (padding) thoáng hơn */
-        }
-      }
-
-      /* 3. Responsive: Thu gọn trên màn hình điện thoại (Mobile) */
-      @media (max-width: 600px) {
-        body {
-          font-size: 16px; /* Trả về cỡ chữ nhỏ gọn trên điện thoại */
-          padding: 10px;
-        }
-        .container {
-          width: 96%; /* Tận dụng tối đa không gian màn hình nhỏ */
-          padding: 15px;
-          margin: 10px auto;
-          box-shadow: 2px 2px 0px #000000; /* Giảm độ lớn của bóng đổ cho vừa vặn */
-        }
-      }
-      .header {
-        border-bottom: 2px dashed #000000;
+      .post-header {
+        border-bottom: 1px dashed #000000;
         padding-bottom: 10px;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
+      }
+      h2 {
+        color: #000080;
+        margin-top: 10px;
       }
       a {
         color: #0000ff;
         text-decoration: underline;
       }
+      a:visited {
+        color: #800080;
+      }
       img {
-        border: 2px solid #000000; /* Khung ảnh thô viền đen */
+        border: 1px solid #000000;
+        max-width: 100%;
+        height: auto;
         display: block;
         margin: 15px auto;
       }
       pre {
-        background-color: #eeeeee;
+        background-color: #f0f0f0;
         border: 1px solid #888888;
-        padding: 10px;
+        padding: 12px;
         font-family: "Courier New", Courier, monospace;
         overflow-x: auto;
+      }
+
+      @media (min-width: 1024px) {
+        body { font-size: 20px; padding: 40px 0; }
+        .container { padding: 50px; }
+      }
+      @media (max-width: 600px) {
+        body { font-size: 16px; padding: 10px; }
+        .container { width: 96%; padding: 15px; box-shadow: 2px 2px 0px #000000; }
       }
     </style>
   </head>
   <body>
     <div class="container">
-      <div class="header">
-        [ <a href="/">Back to Database Index</a> ]
+      <div class="post-header">
+        [ <a href="/">Back to Index</a> ]
         <h2>{frontmatter.title}</h2>
         <p><i>Published on: {frontmatter.date}</i></p>
       </div>
 
-      <div class="content">
-        <slot /> </div>
-      
+      <div class="post-content">
+        <slot />
+      </div>
+
       <hr />
-      <center>[ <a href="/">Back to Top</a> ]</center>
+      <center>[ <a href="#">Back to Top</a> ]</center>
     </div>
   </body>
 </html>

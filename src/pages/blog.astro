@@ -1,74 +1,81 @@
 ---
-// Tự động quét tất cả các file .md trong thư mục blog
+// Tự động quét tất cả bài .md trong thư mục src/pages/blog/
 const posts = Object.values(import.meta.glob('./blog/*.md', { eager: true }));
 ---
+
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Personal Blog - Core Terminal</title>
     <style>
-      
-      /* 1. Cấu hình cơ bản (Áp dụng mặc định) */
       body {
         background-color: #c0c0c0;
         color: #000000;
         font-family: "Times New Roman", Times, serif;
-        margin: 0; 
+        margin: 0;
         padding: 20px;
-        font-size: 18px; /* Tăng cỡ chữ gốc lớn hơn một chút */
-        line-height: 1.6; /* Tăng khoảng cách giữa các dòng để chống mỏi mắt */
+        font-size: 18px;
+        line-height: 1.6;
       }
-
       .container {
         background-color: #ffffff;
         border: 1px solid #000000;
         box-shadow: 4px 4px 0px #000000;
         padding: 30px;
-        max-width: 1200px; /* Mở rộng tối đa lên 1200px cho màn hình to */
-        width: 92%; /* Container sẽ chiếm 92% chiều rộng màn hình, thu hẹp lề xám */
+        max-width: 1200px;
+        width: 92%;
         margin: 20px auto;
       }
+      h1 {
+        color: #000080;
+        text-align: center;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 10px;
+        margin-top: 0;
+      }
+      a {
+        color: #0000ff;
+        text-decoration: underline;
+      }
+      a:visited {
+        color: #800080;
+      }
+      .menu {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: bold;
+      }
+      .post-item {
+        margin-bottom: 15px;
+        list-style-type: square;
+      }
 
-      /* 2. Responsive: Phóng to trên màn hình máy tính lớn (Desktop) */
       @media (min-width: 1024px) {
-        body {
-          font-size: 20px; /* Cỡ chữ to, đọc tài liệu cực kỳ thoải mái */
-          padding: 40px 0;
-        }
-        .container {
-          padding: 50px; /* Không gian bên trong (padding) thoáng hơn */
-        }
+        body { font-size: 20px; padding: 40px 0; }
+        .container { padding: 50px; }
       }
-
-      /* 3. Responsive: Thu gọn trên màn hình điện thoại (Mobile) */
       @media (max-width: 600px) {
-        body {
-          font-size: 16px; /* Trả về cỡ chữ nhỏ gọn trên điện thoại */
-          padding: 10px;
-        }
-        .container {
-          width: 96%; /* Tận dụng tối đa không gian màn hình nhỏ */
-          padding: 15px;
-          margin: 10px auto;
-          box-shadow: 2px 2px 0px #000000; /* Giảm độ lớn của bóng đổ cho vừa vặn */
-        }
+        body { font-size: 16px; padding: 10px; }
+        .container { width: 96%; padding: 15px; box-shadow: 2px 2px 0px #000000; }
       }
-      h1 { color: #000080; text-align: center; border-bottom: 2px solid #000000; padding-bottom: 10px; }
-      a { color: #0000ff; text-decoration: underline; }
-      a:visited { color: #800080; }
-      .menu { text-align: center; margin-bottom: 20px; font-weight: bold; }
-      .post-item { margin-bottom: 15px; list-style-type: square; }
     </style>
   </head>
   <body>
     <div class="container">
-      <h1>HUNG'S PERSONAL DIARY</h1>
+      <h1>PERSONAL BLOG</h1>
+      
       <div class="menu">
-        [ <a href="/">Home</a> ] [ <a href="/about">About Me</a> ] [ <a href="/research">Research & Papers</a> ] [ <a href="/studies">Studies & Notes</a> ] [ <a href="/blog">Personal Blog</a> ]
+        [ <a href="/">Home</a> ] 
+        [ <a href="/about">About Me</a> ] 
+        [ <a href="/research">Research & Papers</a> ] 
+        [ <a href="/studies">Studies & Notes</a> ] 
+        [ <a href="/blog">Personal Blog</a> ]
       </div>
-      <h3>THOUGHTS & STORIES:</h3>
+
+      <h3>DANH SÁCH BÀI VIẾT TẢN MẠN:</h3>
       {posts.length === 0 ? (
-        <p><i>Chưa có nhật ký cá nhân nào được xuất bản trong thư mục này.</i></p>
+        <p><i>Chưa có bài viết nào trong thư mục src/pages/blog/</i></p>
       ) : (
         <ul>
           {posts.map((post: any) => (

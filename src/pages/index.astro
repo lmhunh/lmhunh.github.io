@@ -1,67 +1,37 @@
 ---
-// Trang chủ đóng vai trò Dashboard điều hướng thông tin sơ bộ
+// Trang chủ Dashboard - Khung tổng quan & điều hướng
 ---
 
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <title>Hùng's Core Research Terminal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Core Terminal</title>
     <style>
-      /* 1. Cấu hình cơ bản (Áp dụng mặc định) */
       body {
         background-color: #c0c0c0;
         color: #000000;
         font-family: "Times New Roman", Times, serif;
-        margin: 0; 
+        margin: 0;
         padding: 20px;
-        font-size: 18px; /* Tăng cỡ chữ gốc lớn hơn một chút */
-        line-height: 1.6; /* Tăng khoảng cách giữa các dòng để chống mỏi mắt */
+        font-size: 18px;
+        line-height: 1.6;
       }
-
       .container {
         background-color: #ffffff;
         border: 1px solid #000000;
         box-shadow: 4px 4px 0px #000000;
         padding: 30px;
-        max-width: 1200px; /* Mở rộng tối đa lên 1200px cho màn hình to */
-        width: 92%; /* Container sẽ chiếm 92% chiều rộng màn hình, thu hẹp lề xám */
+        max-width: 1200px;
+        width: 92%;
         margin: 20px auto;
-      }
-
-      /* 2. Responsive: Phóng to trên màn hình máy tính lớn (Desktop) */
-      @media (min-width: 1024px) {
-        body {
-          font-size: 20px; /* Cỡ chữ to, đọc tài liệu cực kỳ thoải mái */
-          padding: 40px 0;
-        }
-        .container {
-          padding: 50px; /* Không gian bên trong (padding) thoáng hơn */
-        }
-      }
-
-      /* 3. Responsive: Thu gọn trên màn hình điện thoại (Mobile) */
-      @media (max-width: 600px) {
-        body {
-          font-size: 16px; /* Trả về cỡ chữ nhỏ gọn trên điện thoại */
-          padding: 10px;
-        }
-        .container {
-          width: 96%; /* Tận dụng tối đa không gian màn hình nhỏ */
-          padding: 15px;
-          margin: 10px auto;
-          box-shadow: 2px 2px 0px #000000; /* Giảm độ lớn của bóng đổ cho vừa vặn */
-        }
       }
       h1 {
         color: #000080;
         text-align: center;
         border-bottom: 2px solid #000000;
         padding-bottom: 10px;
-      }
-      h2 {
-        color: #000080;
-        margin-top: 20px;
-        border-bottom: 1px dashed #000000;
+        margin-top: 0;
       }
       a {
         color: #0000ff;
@@ -72,13 +42,13 @@
       }
       .menu {
         text-align: center;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
         font-weight: bold;
       }
-      .dashboard-block {
+      .block {
         border: 1px solid #000000;
-        padding: 12px;
-        margin-bottom: 15px;
+        padding: 15px;
+        margin-bottom: 20px;
         background-color: #f9f9f9;
       }
       .block-title {
@@ -87,58 +57,53 @@
         color: #000080;
         margin-bottom: 5px;
       }
+
+      @media (min-width: 1024px) {
+        body { font-size: 20px; padding: 40px 0; }
+        .container { padding: 50px; }
+      }
+      @media (max-width: 600px) {
+        body { font-size: 16px; padding: 10px; }
+        .container { width: 96%; padding: 15px; box-shadow: 2px 2px 0px #000000; }
+      }
     </style>
   </head>
   <body>
     <div class="container">
-      <h1>
-  <img src="/pubic/images/giphy.gif" width="30" height="30" align="absmiddle" /> 
-  LE MANH HUNG — SYSTEM DASHBOARD 
-  <img src="https://gifcities.org/assets/globe.gif" width="30" height="30" align="absmiddle" />
-      </h1>
+      <h1>SYSTEM DASHBOARD</h1>
       
       <div class="menu">
         [ <a href="/">Home</a> ] 
-        [ <a href="/about">About Me</a> ]
+        [ <a href="/about">About Me</a> ] 
         [ <a href="/research">Research & Papers</a> ] 
         [ <a href="/studies">Studies & Notes</a> ] 
         [ <a href="/blog">Personal Blog</a> ]
       </div>
 
-      <p>Chào mừng bạn đến với trạm máy chủ dữ liệu cá nhân của tôi. Đây là không gian lưu trữ trực tuyến dùng để phân loại, quản lý các công trình tư liệu về Vật lý Bán dẫn, nhật ký học tập và các góc nhìn cá nhân.</p>
+      <p>Trạm điều hướng trung tâm và quản lý dữ liệu trực tuyến.</p>
       
-      <center>
-  <img src="https://web.archive.org/web/20091027005003im_/http://www.geocities.com/SunsetStrip/Alley/5372/flameline.gif" alt="Divider" />
-</center>
+      <hr />
 
-      <h2>DANH MỤC CƠ SỞ DỮ LIỆU SƠ BỘ:</h2>
-<center>
-  <img src="https://web.archive.org/web/20090829012351im_/http://www.geocities.com/SouthBeach/Lagoon/5243/underconstruction.gif" alt="Under Construction" />
-</center>
-      <div class="dashboard-block">
-        <div class="block-title">🔬 <a href="/research">Research & Thin Film Papers</a></div>
-        <p style="margin: 5px 0 0 0;">
-          Không gian lưu trữ các báo cáo thí nghiệm chuyên sâu, ghi chép số liệu phòng lab về màng mỏng oxit bán dẫn (Cu<sub>2</sub>O, ZnO). Nơi chia sẻ các thuật toán Python tiền xử lý dữ liệu thô, trừ đường nền (Baseline Correction) và khớp đỉnh (Peak Fitting) phổ tán xạ Raman tự động.
-        </p>
+      <h2>CÁC PHÂN MỤC CHÍNH:</h2>
+
+      <div class="block">
+        <div class="block-title">🔬 <a href="/research">Research & Papers</a></div>
+        <p style="margin: 5px 0 0 0;">Tổng hợp các bài báo cáo, công trình nghiên cứu và phân tích kỹ thuật.</p>
       </div>
 
-      <div class="dashboard-block">
-        <div class="block-title">📖 <a href="/studies">Studies & Academic Notes</a></div>
-        <p style="margin: 5px 0 0 0;">
-          Nhật ký học thuật và bài tập lớn trong chương trình Đại học ngành Vật lý Trạng thái Rắn. Nơi tổng hợp kiến thức từ khóa đào tạo Trí tuệ Nhân tạo (AI) & IoT tại Samsung Innovation Campus, hệ thống mạch logic phần cứng và các tài liệu biên soạn bằng mã lệnh LaTeX.
-        </p>
+      <div class="block">
+        <div class="block-title">📖 <a href="/studies">Studies & Notes</a></div>
+        <p style="margin: 5px 0 0 0;">Ghi chép học thuật, tài liệu môn học và nhật ký đào tạo.</p>
       </div>
 
-      <div class="dashboard-block">
-        <div class="block-title">📝 <a href="/blog">Personal Blog (Diary)</a></div>
-        <p style="margin: 5px 0 0 0;">
-          Góc tản mạn, đời sống sinh viên, sở thích cá nhân và những câu chuyện bên lề nghiên cứu khoa học. Được thiết kế ngụy trang theo phong cách giao diện hoài cổ Web 1.0 thuần túy của thập niên 90 để tập trung tối đa vào trải nghiệm con chữ.
-        </p>
+      <div class="block">
+        <div class="block-title">📝 <a href="/blog">Personal Blog</a></div>
+        <p style="margin: 5px 0 0 0;">Nhật ký cá nhân, tản mạn góc nhìn và trải nghiệm đời sống.</p>
       </div>
 
       <hr />
       <center>
-        <p><font size="2">Best viewed in Netscape Navigator 4.0 with 800x600 resolution. 2026 Core Terminal.</font></p>
+        <p><font size="2">Core Terminal System. Best viewed in 800x600 resolution or higher.</font></p>
       </center>
     </div>
   </body>
