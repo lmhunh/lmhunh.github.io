@@ -1,91 +1,25 @@
 ---
-// Tự động quét tất cả bài .md trong thư mục src/pages/studies/
-const posts = Object.values(import.meta.glob('./studies/*.md', { eager: true }));
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
 ---
 
-<html lang="vi">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Studies & Notes - Core Terminal</title>
-    <style>
-      body {
-        background-color: #c0c0c0;
-        color: #000000;
-        font-family: "Times New Roman", Times, serif;
-        margin: 0;
-        padding: 20px;
-        font-size: 18px;
-        line-height: 1.6;
-      }
-      .container {
-        background-color: #ffffff;
-        border: 1px solid #000000;
-        box-shadow: 4px 4px 0px #000000;
-        padding: 30px;
-        max-width: 1200px;
-        width: 92%;
-        margin: 20px auto;
-      }
-      h1 {
-        color: #000080;
-        text-align: center;
-        border-bottom: 2px solid #000000;
-        padding-bottom: 10px;
-        margin-top: 0;
-      }
-      a {
-        color: #0000ff;
-        text-decoration: underline;
-      }
-      a:visited {
-        color: #800080;
-      }
-      .menu {
-        text-align: center;
-        margin-bottom: 25px;
-        font-weight: bold;
-      }
-      .post-item {
-        margin-bottom: 15px;
-        list-style-type: square;
-      }
+<BaseLayout
+  title="Studies & Notes - Core Terminal"
+  heading="STUDIES & NOTES"
+  description="Ghi chép học thuật, tài liệu môn học và nhật ký đào tạo."
+>
+  <figure class="figure-card" style="margin-bottom: 20px;">
+    <img
+      src="/images/bang_hoa_12.jpg"
+      alt="Bảng ghi chép Hóa học 12"
+      loading="lazy"
+    />
+    <figcaption>Tư liệu minh họa: Bảng ghi chú Hóa học 12.</figcaption>
+  </figure>
 
-      @media (min-width: 1024px) {
-        body { font-size: 20px; padding: 40px 0; }
-        .container { padding: 50px; }
-      }
-      @media (max-width: 600px) {
-        body { font-size: 16px; padding: 10px; }
-        .container { width: 96%; padding: 15px; box-shadow: 2px 2px 0px #000000; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <h1>STUDIES & NOTES</h1>
-      
-      <div class="menu">
-        [ <a href="/">Home</a> ] 
-        [ <a href="/about">About Me</a> ] 
-        [ <a href="/research">Research & Papers</a> ] 
-        [ <a href="/studies">Studies & Notes</a> ] 
-        [ <a href="/blog">Personal Blog</a> ]
-      </div>
-
-      <h3>DANH SÁCH BÀI HỌC VÀ GHI CHÉP:</h3>
-      {posts.length === 0 ? (
-        <p><i>Chưa có bài viết nào trong thư mục src/pages/studies/</i></p>
-      ) : (
-        <ul>
-          {posts.map((post: any) => (
-            <li class="post-item">
-              <a href={post.url}>{post.frontmatter.title}</a> — <span style="color:#555; font-size:0.9em;">{post.frontmatter.date}</span>
-              <p style="margin: 5px 0 0 0; font-size: 0.95em;">{post.frontmatter.description}</p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  </body>
-</html>
+  <h3>DANH SÁCH BÀI HỌC VÀ GHI CHÉP:</h3>
+  <PostList
+    collection="studies"
+    emptyMessage="Chưa có bài viết nào trong thư mục src/content/studies/"
+  />
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import NavMenu from '../components/NavMenu.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  heading?: string;
+  showNav?: boolean;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = 'HUNH — Scientific Research, Knowledge & Exploration. Trạm điều hướng trung tâm và lưu trữ học thuật.',
+  heading,
+  showNav = true,
+  ogType = 'website',
+} = Astro.props;
+
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.href;
+---
+
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="HUNH — Core Terminal" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="top-bar">
+        <a href="/" class="site-logo" aria-label="HUNH Home">HUNH</a>
+        {heading && <h1 class="top-bar-title">{heading}</h1>}
+        <img
+          src="/images/pop-cat-gif-14.gif"
+          alt="HUNH retro mascot"
+          class="top-bar-gif"
+          width="38"
+          height="38"
+        />
+      </header>
+
+      {showNav && <NavMenu />}
+
+      <div class="page-body">
+        <slot />
+      </div>
+
+      <footer class="site-footer">
+        <p class="footer-tagline">
+          HUNH &nbsp;&bull;&nbsp; Scientific Research &nbsp;&bull;&nbsp; Knowledge &nbsp;&bull;&nbsp; Exploration
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

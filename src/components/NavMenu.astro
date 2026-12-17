@@ -1,0 +1,29 @@
+---
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Me' },
+  { href: '/research', label: 'Research & Papers' },
+  { href: '/studies', label: 'Studies & Notes' },
+  { href: '/blog', label: 'Personal Blog' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+---
+
+<nav class="menu" aria-label="Main navigation">
+  [
+  {navItems.map((item, index) => (
+    <>
+      {index > 0 && <span class="menu-sep" aria-hidden="true">|</span>}
+      <a href={item.href} class={isActive(item.href) ? 'active' : undefined}>{item.label}</a>
+    </>
+  ))}
+  ]
+</nav>

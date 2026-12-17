@@ -1,86 +1,47 @@
 ---
-const { frontmatter } = Astro.props;
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  date: Date | string;
+  description?: string;
+  tags?: string[];
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title,
+  date,
+  description,
+  tags = [],
+  backHref = '/',
+  backLabel = 'Back to Index',
+} = Astro.props;
+
+const formattedDate = date instanceof Date ? date.toISOString().slice(0, 10) : date;
 ---
 
-<html lang="vi">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{frontmatter.title}</title>
-    <style>
-      body {
-        background-color: #c0c0c0;
-        color: #000000;
-        font-family: "Times New Roman", Times, serif;
-        margin: 0;
-        padding: 20px;
-        font-size: 18px;
-        line-height: 1.6;
-      }
-      .container {
-        background-color: #ffffff;
-        border: 1px solid #000000;
-        box-shadow: 4px 4px 0px #000000;
-        padding: 30px;
-        max-width: 1200px;
-        width: 92%;
-        margin: 20px auto;
-      }
-      .post-header {
-        border-bottom: 1px dashed #000000;
-        padding-bottom: 10px;
-        margin-bottom: 25px;
-      }
-      h2 {
-        color: #000080;
-        margin-top: 10px;
-      }
-      a {
-        color: #0000ff;
-        text-decoration: underline;
-      }
-      a:visited {
-        color: #800080;
-      }
-      img {
-        border: 1px solid #000000;
-        max-width: 100%;
-        height: auto;
-        display: block;
-        margin: 15px auto;
-      }
-      pre {
-        background-color: #f0f0f0;
-        border: 1px solid #888888;
-        padding: 12px;
-        font-family: "Courier New", Courier, monospace;
-        overflow-x: auto;
-      }
-
-      @media (min-width: 1024px) {
-        body { font-size: 20px; padding: 40px 0; }
-        .container { padding: 50px; }
-      }
-      @media (max-width: 600px) {
-        body { font-size: 16px; padding: 10px; }
-        .container { width: 96%; padding: 15px; box-shadow: 2px 2px 0px #000000; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <div class="post-header">
-        [ <a href="/">Back to Index</a> ]
-        <h2>{frontmatter.title}</h2>
-        <p><i>Published on: {frontmatter.date}</i></p>
-      </div>
-
-      <div class="post-content">
-        <slot />
-      </div>
-
-      <hr />
-      <center>[ <a href="#">Back to Top</a> ]</center>
+<BaseLayout title={title} description={description} ogType="article" showNav={false}>
+  <article>
+    <div class="post-header">
+      [ <a href={backHref}>{backLabel}</a> ] [ <a href="/">Home</a> ]
+      <h2>{title}</h2>
+      <p><i>Published on: {formattedDate}</i></p>
+      {tags.length > 0 && (
+        <p class="post-tags">
+          Tags: {tags.map((tag) => <span class="tag">#{tag}</span>)}
+        </p>
+      )}
     </div>
-  </body>
-</html>
+
+    <div class="post-content">
+      <slot />
+    </div>
+
+    <hr />
+    <div class="post-nav-footer">
+      [ <a href="#">Back to Top</a> ] [ <a href={backHref}>{backLabel}</a> ]
+    </div>
+  </article>
+</BaseLayout>
