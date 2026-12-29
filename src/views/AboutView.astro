@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<BaseLayout
+  title={t.about.title}
+  heading={t.about.heading}
+  description={t.about.description}
+  locale={locale}
+>
+  <SectionHeading title={t.about.sectionPersonal} variant="dashed" as="h2" />
+  <div class="about-intro">
+    <img
+      src="/images/giphy.gif"
+      alt={t.about.avatarAlt}
+      class="about-avatar"
+    />
+    <div>
+      <p class="about-lead">{t.about.intro1}</p>
+      <p class="about-note">{t.about.intro2}</p>
+    </div>
+  </div>
+
+  <SectionHeading title={t.about.sectionSkills} variant="dashed" as="h2" />
+  <ul>
+    <li>{t.about.skill1}</li>
+    <li>{t.about.skill2}</li>
+  </ul>
+
+  <SectionHeading title={t.about.sectionGoals} variant="dashed" as="h2" />
+  <p>{t.about.goalsText}</p>
+</BaseLayout>

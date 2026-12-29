@@ -1,0 +1,69 @@
+---
+import { getLocaleFromUrl, localizePath, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = getLocaleFromUrl(Astro.url) } = Astro.props;
+const t = ui[locale];
+---
+
+<nav class="quick-links-grid" aria-label={t.quickLinksLabel}>
+  <a href={localizePath('/blog', locale)} class="quick-link-cell">
+    <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M6 3h9l5 5v13H6z" />
+      <path d="M15 3v5h5M9 12h7M9 16h7" />
+    </svg>
+    <span>{t.quickLinks.blog}</span>
+  </a>
+
+  <a href={localizePath('/projects', locale)} class="quick-link-cell">
+    <svg class="quick-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M3 6h7l2 2h9v12H3V6z" />
+    </svg>
+    <span>{t.quickLinks.projects}</span>
+  </a>
+
+  <a href={localizePath('/about', locale)} class="quick-link-cell">
+    <svg class="quick-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" />
+      <rect x="11" y="10" width="2" height="6" fill="var(--bg-secondary)" />
+      <circle cx="12" cy="7.5" r="1.2" fill="var(--bg-secondary)" />
+    </svg>
+    <span>{t.quickLinks.about}</span>
+  </a>
+
+  <a href={localizePath('/contact', locale)} class="quick-link-cell">
+    <svg class="quick-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="14" />
+      <path d="M3 6l9 7 9-7" fill="none" stroke="var(--bg-secondary)" stroke-width="2" />
+    </svg>
+    <span>{t.quickLinks.contact}</span>
+  </a>
+
+  <a href={localizePath('/research', locale)} class="quick-link-cell">
+    <svg class="quick-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 3L2 8l10 5 10-5-10-5z" />
+      <path d="M2 12.5l10 5 10-5M2 16.5l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" />
+    </svg>
+    <span>{t.quickLinks.research}</span>
+  </a>
+
+  <a href={localizePath('/studies', locale)} class="quick-link-cell">
+    <svg class="quick-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 4L2 9l10 5 10-5-10-5z" />
+      <path d="M6 11.5v5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5" />
+    </svg>
+    <span>{t.quickLinks.notes}</span>
+  </a>
+
+  <a href={localizePath('/resources', locale)} class="quick-link-cell">
+    <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+      <path d="M2.5 12h19M4.5 7.5h15M4.5 16.5h15" />
+    </svg>
+    <span>{t.quickLinks.resources}</span>
+  </a>
+</nav>

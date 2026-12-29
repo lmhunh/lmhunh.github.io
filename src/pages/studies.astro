@@ -1,25 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/PostList.astro';
+import StudiesView from '../views/StudiesView.astro';
 ---
 
-<BaseLayout
-  title="Studies & Notes - Core Terminal"
-  heading="STUDIES & NOTES"
-  description="Ghi chép học thuật, tài liệu môn học và nhật ký đào tạo."
->
-  <figure class="figure-card" style="margin-bottom: 20px;">
-    <img
-      src="/images/bang_hoa_12.jpg"
-      alt="Bảng ghi chép Hóa học 12"
-      loading="lazy"
-    />
-    <figcaption>Tư liệu minh họa: Bảng ghi chú Hóa học 12.</figcaption>
-  </figure>
-
-  <h3>DANH SÁCH BÀI HỌC VÀ GHI CHÉP:</h3>
-  <PostList
-    collection="studies"
-    emptyMessage="Chưa có bài viết nào trong thư mục src/content/studies/"
-  />
-</BaseLayout>
+<StudiesView locale="en" />

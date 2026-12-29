@@ -1,0 +1,50 @@
+---
+import { getLocaleFromUrl, localizePath, switchLocalePath, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  heading?: string;
+  locale?: Locale;
+  enHref?: string;
+  viHref?: string;
+}
+
+const detectedLocale = getLocaleFromUrl(Astro.url);
+const {
+  heading,
+  locale = detectedLocale,
+  enHref = switchLocalePath(Astro.url.pathname, 'en'),
+  viHref = switchLocalePath(Astro.url.pathname, 'vi'),
+} = Astro.props;
+
+const t = ui[locale];
+const homeHref = localizePath('/', locale);
+---
+
+<header class="top-bar">
+  <a href={homeHref} class="site-logo" aria-label={t.homeAria}>HUNH</a>
+  {heading && <h1 class="top-bar-title">{heading}</h1>}
+  <div class="top-bar-right">
+    <nav class="lang-switch" aria-label={t.langSwitchLabel}>
+      <span class="menu-bracket" aria-hidden="true">[</span>
+      <a
+        href={enHref}
+        class={locale === 'en' ? 'active' : undefined}
+        aria-current={locale === 'en' ? 'page' : undefined}
+      >EN</a>
+      <span class="menu-sep" aria-hidden="true">|</span>
+      <a
+        href={viHref}
+        class={locale === 'vi' ? 'active' : undefined}
+        aria-current={locale === 'vi' ? 'page' : undefined}
+      >VI</a>
+      <span class="menu-bracket" aria-hidden="true">]</span>
+    </nav>
+    <img
+      src="/images/pop-cat-gif-14.gif"
+      alt={t.avatarAlt}
+      class="top-bar-avatar"
+      width="38"
+      height="38"
+    />
+  </div>
+</header>

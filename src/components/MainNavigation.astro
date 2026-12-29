@@ -1,0 +1,46 @@
+---
+import { getLocaleFromUrl, localizePath, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = getLocaleFromUrl(Astro.url) } = Astro.props;
+const t = ui[locale];
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: localizePath('/', locale), label: t.nav.home, isHome: true },
+  { href: localizePath('/about', locale), label: t.nav.about },
+  { href: localizePath('/research', locale), label: t.nav.research },
+  { href: localizePath('/studies', locale), label: t.nav.studies },
+  { href: localizePath('/blog', locale), label: t.nav.blog },
+  { href: localizePath('/projects', locale), label: t.nav.projects },
+  { href: localizePath('/resources', locale), label: t.nav.resources },
+  { href: localizePath('/contact', locale), label: t.nav.contact },
+];
+
+const isActive = (href: string, isHome?: boolean) => {
+  if (isHome) {
+    return pathname === href || pathname === `${href}/`;
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+---
+
+<nav class="menu" aria-label={t.mainNavLabel}>
+  <span class="menu-bracket" aria-hidden="true">[</span>
+  {navItems.map((item, index) => (
+    <>
+      {index > 0 && <span class="menu-sep" aria-hidden="true">|</span>}
+      <a
+        href={item.href}
+        class={isActive(item.href, item.isHome) ? 'active' : undefined}
+        aria-current={isActive(item.href, item.isHome) ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    </>
+  ))}
+  <span class="menu-bracket" aria-hidden="true">]</span>
+</nav>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  variant?: 'accent' | 'dashed';
+  as?: 'h2' | 'h3';
+}
+
+const { title, variant = 'accent', as = 'h2' } = Astro.props;
+const className = variant === 'accent' ? 'accent-heading' : 'section-heading';
+---
+
+{as === 'h2' ? (
+  <h2 class={className}>{title}</h2>
+) : (
+  <h3 class={className}>{title}</h3>
+)}

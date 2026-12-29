@@ -7,12 +7,13 @@ const postSchema = z.object({
   date: z.coerce.date(),
   description: z.string(),
   tags: z.array(z.string()).default([]),
+  lang: z.enum(['en', 'vi']).default('en'),
   draft: z.boolean().default(false),
 });
 
 const createPostCollection = (dir: string) =>
   defineCollection({
-    loader: glob({ pattern: '**/*.md', base: dir }),
+    loader: glob({ pattern: '**/*.{md,mdx}', base: dir }),
     schema: postSchema,
   });
 

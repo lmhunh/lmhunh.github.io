@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import 'katex/dist/katex.min.css';
+import { getLocaleFromUrl, localizePath, ui, type Locale } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -8,29 +10,53 @@ interface Props {
   tags?: string[];
   backHref?: string;
   backLabel?: string;
+  locale?: Locale;
+  collection?: 'blog' | 'research' | 'studies';
 }
 
+const detectedLocale = getLocaleFromUrl(Astro.url);
 const {
   title,
   date,
   description,
   tags = [],
-  backHref = '/',
-  backLabel = 'Back to Index',
+  backHref,
+  backLabel,
+  locale = detectedLocale,
+  collection,
 } = Astro.props;
 
+const t = ui[locale];
+const resolvedBackHref = backHref ?? localizePath('/', locale);
+const resolvedBackLabel = backLabel ?? t.post.backToIndex;
+const homeHref = localizePath('/', locale);
 const formattedDate = date instanceof Date ? date.toISOString().slice(0, 10) : date;
+
+const alternateEnHref = collection ? localizePath(`/${collection}`, 'en') : '/';
+const alternateViHref = collection ? localizePath(`/${collection}`, 'vi') : '/vi';
 ---
 
-<BaseLayout title={title} description={description} ogType="article" showNav={false}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  showNav={false}
+  locale={locale}
+  alternateEnHref={alternateEnHref}
+  alternateViHref={alternateViHref}
+>
   <article>
+    <nav class="post-breadcrumb" aria-label={t.post.breadcrumbLabel}>
+      <a href={homeHref}>{t.post.home}</a>
+      <span aria-hidden="true">/</span>
+      <a href={resolvedBackHref}>{resolvedBackLabel}</a>
+    </nav>
     <div class="post-header">
-      [ <a href={backHref}>{backLabel}</a> ] [ <a href="/">Home</a> ]
-      <h2>{title}</h2>
-      <p><i>Published on: {formattedDate}</i></p>
+      <h1>{title}</h1>
+      <p><i>{t.post.publishedOn} {formattedDate}</i></p>
       {tags.length > 0 && (
         <p class="post-tags">
-          Tags: {tags.map((tag) => <span class="tag">#{tag}</span>)}
+          {t.post.tags} {tags.map((tag) => <span class="tag">#{tag}</span>)}
         </p>
       )}
     </div>
@@ -41,7 +67,7 @@ const formattedDate = date instanceof Date ? date.toISOString().slice(0, 10) : d
 
     <hr />
     <div class="post-nav-footer">
-      [ <a href="#">Back to Top</a> ] [ <a href={backHref}>{backLabel}</a> ]
+      [ <a href="#">{t.post.backToTop}</a> ] [ <a href={resolvedBackHref}>{resolvedBackLabel}</a> ]
     </div>
   </article>
 </BaseLayout>

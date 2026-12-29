@@ -1,0 +1,18 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  items: readonly Project[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.map((item) => (
+  <div class="block">
+    <div class="block-title">
+      {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+    </div>
+    <p class="block-desc">{item.description}</p>
+  </div>
+))}

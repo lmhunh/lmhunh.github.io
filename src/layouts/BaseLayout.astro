@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
-import NavMenu from '../components/NavMenu.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import MainNavigation from '../components/MainNavigation.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getLocaleFromUrl, switchLocalePath, ui, type Locale } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -8,61 +11,70 @@ interface Props {
   heading?: string;
   showNav?: boolean;
   ogType?: 'website' | 'article';
+  locale?: Locale;
+  alternateEnHref?: string;
+  alternateViHref?: string;
 }
 
+const detectedLocale = getLocaleFromUrl(Astro.url);
 const {
   title,
-  description = 'HUNH — Scientific Research, Knowledge & Exploration. Trạm điều hướng trung tâm và lưu trữ học thuật.',
+  description,
   heading,
   showNav = true,
   ogType = 'website',
+  locale = detectedLocale,
+  alternateEnHref,
+  alternateViHref,
 } = Astro.props;
+
+const t = ui[locale];
+const resolvedDescription = description ?? t.defaultDescription;
+
+const enPath = alternateEnHref ?? switchLocalePath(Astro.url.pathname, 'en');
+const viPath = alternateViHref ?? switchLocalePath(Astro.url.pathname, 'vi');
 
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : Astro.url.href;
+const enURL = Astro.site ? new URL(enPath, Astro.site).toString() : enPath;
+const viURL = Astro.site ? new URL(viPath, Astro.site).toString() : viPath;
 ---
 
-<html lang="vi">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="vi" href={viURL} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:site_name" content="HUNH — Core Terminal" />
+    <meta property="og:site_name" content={t.siteName} />
   </head>
   <body>
-    <main class="container">
-      <header class="top-bar">
-        <a href="/" class="site-logo" aria-label="HUNH Home">HUNH</a>
-        {heading && <h1 class="top-bar-title">{heading}</h1>}
-        <img
-          src="/images/pop-cat-gif-14.gif"
-          alt="HUNH retro mascot"
-          class="top-bar-gif"
-          width="38"
-          height="38"
-        />
-      </header>
+    <a href="#main-content" class="skip-link">{t.skipToContent}</a>
+    <div class="container">
+      <SiteHeader
+        heading={heading}
+        locale={locale}
+        enHref={enPath}
+        viHref={viPath}
+      />
 
-      {showNav && <NavMenu />}
+      {showNav && <MainNavigation locale={locale} />}
 
-      <div class="page-body">
+      <main id="main-content" class="page-body">
         <slot />
-      </div>
+      </main>
 
-      <footer class="site-footer">
-        <p class="footer-tagline">
-          HUNH &nbsp;&bull;&nbsp; Scientific Research &nbsp;&bull;&nbsp; Knowledge &nbsp;&bull;&nbsp; Exploration
-        </p>
-      </footer>
-    </main>
+      <SiteFooter locale={locale} />
+    </div>
   </body>
 </html>

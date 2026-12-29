@@ -1,16 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/PostList.astro';
+import ResearchView from '../views/ResearchView.astro';
 ---
 
-<BaseLayout
-  title="Research & Papers - Core Terminal"
-  heading="RESEARCH & PAPERS"
-  description="Tổng hợp các bài báo cáo, công trình nghiên cứu và phân tích kỹ thuật."
->
-  <h3>DANH SÁCH BÁO CÁO NGHIÊN CỨU:</h3>
-  <PostList
-    collection="research"
-    emptyMessage="Chưa có bài viết nào trong thư mục src/content/research/"
-  />
-</BaseLayout>
+<ResearchView locale="en" />

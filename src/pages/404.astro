@@ -1,18 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+
+const t = ui.en.notFound;
 ---
 
 <BaseLayout
-  title="404 - Page Not Found - Core Terminal"
-  heading="ERROR 404: FILE NOT FOUND"
-  description="Không tìm thấy trang bạn yêu cầu trên Core Terminal."
+  title={t.title}
+  heading={t.heading}
+  description={t.description}
+  locale="en"
 >
   <div class="block">
-    <div class="block-title">⚠️ SYSTEM NOTICE</div>
-    <p class="block-desc">
-      Tài nguyên bạn yêu cầu không tồn tại hoặc đã được di chuyển khỏi hệ thống.
-    </p>
+    <div class="block-title">{t.noticeTitle}</div>
+    <p class="block-desc">{t.noticeDesc}</p>
   </div>
 
-  <p>Vui lòng chọn một phân mục trên thanh điều hướng hoặc quay lại <a href="/">trang chủ</a>.</p>
+  <p>{t.backBefore}<a href="/">{t.backLink}</a>{t.backAfter}</p>
 </BaseLayout>

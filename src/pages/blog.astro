@@ -1,19 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/PostList.astro';
+import BlogView from '../views/BlogView.astro';
 ---
 
-<BaseLayout
-  title="Personal Blog - Core Terminal"
-  heading="PERSONAL BLOG"
-  description="Nhật ký cá nhân, tản mạn góc nhìn và trải nghiệm đời sống."
->
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/images/noel0067%5B2%5D.gif" alt="Retro icon" class="gif-badge" style="height: 32px;" />
-    <h3 style="margin: 0;">DANH SÁCH BÀI VIẾT TẢN MẠN:</h3>
-  </div>
-  <PostList
-    collection="blog"
-    emptyMessage="Chưa có bài viết nào trong thư mục src/content/blog/"
-  />
-</BaseLayout>
+<BlogView locale="en" />

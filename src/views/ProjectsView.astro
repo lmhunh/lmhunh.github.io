@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getProjects } from '../data/projects';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const projects = getProjects(locale);
+---
+
+<BaseLayout
+  title={t.projects.title}
+  heading={t.projects.heading}
+  description={t.projects.description}
+  locale={locale}
+>
+  <SectionHeading title={t.projects.listHeading} variant="accent" as="h2" />
+  <ProjectList items={projects} />
+</BaseLayout>

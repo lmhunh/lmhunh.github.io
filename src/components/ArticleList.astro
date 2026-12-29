@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, localizePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  collection: 'blog' | 'research' | 'studies';
+  emptyMessage: string;
+  limit?: number;
+  showDescription?: boolean;
+  locale?: Locale;
+}
+
+const {
+  collection,
+  emptyMessage,
+  limit,
+  showDescription = true,
+  locale = getLocaleFromUrl(Astro.url),
+} = Astro.props;
+
+const allPosts = (
+  await getCollection(collection, ({ data }) => !data.draft && data.lang === locale)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const posts = typeof limit === 'number' ? allPosts.slice(0, limit) : allPosts;
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+---
+
+{posts.length === 0 ? (
+  <p><i>{emptyMessage}</i></p>
+) : (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="post-item">
+        <a href={localizePath(`/${collection}/${post.id}`, locale)}>{post.data.title}</a>
+        {' '}&mdash;{' '}
+        <span class="post-date">{formatDate(post.data.date)}</span>
+        {showDescription && <p class="post-desc">{post.data.description}</p>}
+      </li>
+    ))}
+  </ul>
+)}

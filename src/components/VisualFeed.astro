@@ -1,0 +1,23 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt, caption, width, height } = Astro.props;
+---
+
+<figure class="figure-card">
+  <img
+    src={src}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    width={width}
+    height={height}
+  />
+  <figcaption>{caption}</figcaption>
+</figure>

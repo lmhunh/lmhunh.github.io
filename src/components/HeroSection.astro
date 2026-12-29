@@ -1,0 +1,23 @@
+---
+import ResearchInterests from './ResearchInterests.astro';
+import { getLocaleFromUrl, localizePath, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = getLocaleFromUrl(Astro.url) } = Astro.props;
+const t = ui[locale];
+---
+
+<div class="hero-intro-card">
+  <div>
+    <h2 class="hero-greeting">{t.hero.greetingLine1}<br />{t.hero.greetingLine2}</h2>
+    <p class="hero-sub">
+      {t.hero.subtitlePrefix}<i>{t.hero.subtitleResearch}</i>{t.hero.subtitleMid}<i>{t.hero.subtitleShare}</i>{t.hero.subtitleSuffix}
+    </p>
+    <a href={localizePath('/research', locale)} class="retro-btn">{t.hero.cta}</a>
+  </div>
+
+  <ResearchInterests locale={locale} />
+</div>

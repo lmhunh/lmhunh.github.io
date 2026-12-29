@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../../../layouts/PostLayout.astro';
+import { ui } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('studies', ({ data }) => !data.draft && data.lang === 'vi');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PostLayout
+  title={post.data.title}
+  date={post.data.date}
+  description={post.data.description}
+  tags={post.data.tags}
+  backHref="/vi/studies"
+  backLabel={ui.vi.studies.backLabel}
+  locale="vi"
+  collection="studies"
+>
+  <Content />
+</PostLayout>

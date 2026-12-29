@@ -1,36 +1,5 @@
 ---
-// Trang About Me - Khung tiểu sử cá nhân
-import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutView from '../views/AboutView.astro';
 ---
 
-<BaseLayout
-  title="About Me - Core Terminal"
-  heading="ABOUT ME"
-  description="Thông tin cá nhân, kỹ năng, định hướng nghiên cứu và mục tiêu."
->
-  <h3 class="section-heading">Thông Tin Cá Nhân</h3>
-  <div class="about-intro">
-    <img
-      src="/images/giphy.gif"
-      alt="Ảnh đại diện động của HUNH"
-      class="about-avatar"
-    />
-    <div>
-      <p style="margin-top: 0;">
-        Xin chào, đây là trạm lưu trữ cá nhân của <strong>HUNH</strong> — nơi tổng hợp tài liệu học tập, nghiên cứu và những ghi chép tản mạn.
-      </p>
-      <p style="margin-bottom: 0;">
-        Nội dung giới thiệu bản thân, định hướng nghiên cứu và hoạt động cá nhân đang được cập nhật dần.
-      </p>
-    </div>
-  </div>
-
-  <h3 class="section-heading">Kỹ Năng & Công Cụ</h3>
-  <ul>
-    <li>Kỹ năng 1: Cập nhật thông tin tại đây...</li>
-    <li>Kỹ năng 2: Cập nhật thông tin tại đây...</li>
-  </ul>
-
-  <h3 class="section-heading">Mục Tiêu</h3>
-  <p>Cập nhật mục tiêu học tập và sự nghiệp tại đây...</p>
-</BaseLayout>
+<AboutView locale="en" />

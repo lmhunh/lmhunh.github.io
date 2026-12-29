@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import VisualFeed from '../components/VisualFeed.astro';
+import QuickLinks from '../components/QuickLinks.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ArticleList from '../components/ArticleList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getProjects } from '../data/projects';
+import { localizePath, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const featuredProjects = getProjects(locale);
+---
+
+<BaseLayout
+  title={t.home.title}
+  heading={t.home.heading}
+  description={t.home.description}
+  locale={locale}
+>
+  <p class="lead-text">{t.home.lead}</p>
+
+  <section class="hero-grid" aria-label={t.home.heroAria}>
+    <HeroSection locale={locale} />
+    <VisualFeed
+      src="/images/giphy.gif"
+      alt={t.home.visualAlt}
+      caption={t.home.visualCaption}
+    />
+  </section>
+
+  <SectionHeading title={t.home.quickLinksHeading} variant="accent" as="h2" />
+  <QuickLinks locale={locale} />
+
+  <SectionHeading title={t.home.dashboardHeading} variant="accent" as="h2" />
+  <section class="dashboard-grid" aria-label={t.home.dashboardAria}>
+    <div class="dashboard-panel">
+      <div class="dashboard-panel-header">
+        <h3 class="dashboard-panel-title">{t.home.recentNotes}</h3>
+        <a href={localizePath('/studies', locale)} class="dashboard-more-link">{t.home.allNotes}</a>
+      </div>
+      <ArticleList
+        collection="studies"
+        limit={4}
+        showDescription={false}
+        emptyMessage={t.home.emptyNotes}
+        locale={locale}
+      />
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="dashboard-panel-header">
+        <h3 class="dashboard-panel-title">{t.home.latestBlogResearch}</h3>
+        <a href={localizePath('/blog', locale)} class="dashboard-more-link">{t.home.allPosts}</a>
+      </div>
+      <ArticleList
+        collection="blog"
+        limit={3}
+        showDescription={false}
+        emptyMessage={t.home.emptyBlog}
+        locale={locale}
+      />
+      <div class="dashboard-sublist">
+        <ArticleList
+          collection="research"
+          limit={2}
+          showDescription={false}
+          emptyMessage={t.home.emptyResearch}
+          locale={locale}
+        />
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="dashboard-panel-header">
+        <h3 class="dashboard-panel-title">{t.home.currentProjects}</h3>
+        <a href={localizePath('/projects', locale)} class="dashboard-more-link">{t.home.viewProjects}</a>
+      </div>
+      <ProjectList items={featuredProjects} />
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="dashboard-panel-header">
+        <h3 class="dashboard-panel-title">{t.home.scientificResources}</h3>
+        <a href={localizePath('/resources', locale)} class="dashboard-more-link">{t.home.browseResources}</a>
+      </div>
+      <ul class="post-list">
+        <li class="post-item">
+          <a href={localizePath('/resources', locale)}>{t.home.resourcePhysicsTitle}</a>
+          <p class="post-desc">{t.home.resourcePhysicsDesc}</p>
+        </li>
+        <li class="post-item">
+          <a href={localizePath('/resources', locale)}>{t.home.resourceCompTitle}</a>
+          <p class="post-desc">{t.home.resourceCompDesc}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
